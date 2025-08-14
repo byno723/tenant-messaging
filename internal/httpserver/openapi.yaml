@@ -1,0 +1,66 @@
+openapi: 3.0.3
+info:
+  title: Multi-Tenant Messaging
+  version: "1.0"
+paths:
+  /tenants:
+    post:
+      summary: Create tenant + spawn consumer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: { type: string }
+              required: [id]
+      responses:
+        '201':
+          description: created
+  /tenants/{id}:
+    delete:
+      summary: Delete tenant + stop consumer
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: deleted }
+  /tenants/{id}/config/concurrency:
+    put:
+      summary: Update workers for tenant
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workers: { type: integer, minimum: 1 }
+              required: [workers]
+      responses:
+        '204': { description: updated }
+  /messages:
+    get:
+      summary: Cursor pagination
+      parameters:
+        - in: query
+          name: tenant_id
+          required: true
+          schema: { type: string }
+        - in: query
+          name: cursor
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: page
+servers:
+  - url: http://localhost:8080

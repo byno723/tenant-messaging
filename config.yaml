@@ -1,0 +1,8 @@
+rabbitmq:
+  url: amqp://user:pass@localhost:5672/
+database:
+  url: postgres://user:pass@localhost:5432/app?sslmode=disable
+workers: 3
+http:
+  addr: ":8080"
+jwtSecret: "supersecret"
